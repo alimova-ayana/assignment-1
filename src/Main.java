@@ -1,13 +1,15 @@
 public class Main{
-    public static Student getTopStudent(Student[] arr){
-        Student top=null;
-        for(int i=0;i<arr.length;i++){
-            if(top.getGpa()<arr[i].getGpa()){
-                top=arr[i];
+    public static Student getTopStudent(Student[] arr) {
+        Student top = null;
+        for (int i = 0; i < arr.length; i++) {
+            if (arr[i] != null) {
+                if (top == null || top.getGpa() < arr[i].getGpa()) {
+                    top = arr[i];
+                    }
+                }
             }
+            return top;
         }
-        return top;
-    }
     public static int countHonors(Student[] arr){
         int count=0;
         for(int i=0; i<arr.length; i++){
@@ -59,7 +61,7 @@ Course course = new Course("Programming", "Mr. Smith", 5);
         course.addStudent(students[i], i);
     }
 
-            System.out.println("Top student: " + getTopStudent(students));
+        System.out.println("Top student: " + getTopStudent(students));
         System.out.println("Honors students: " + countHonors(students));
         System.out.println("Total credits: " + totalCredits(students));
         System.out.println("Course average GPA: " + course.courseAverageGPA());

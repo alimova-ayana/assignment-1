@@ -23,8 +23,10 @@ public class Course {
     public Student highestCreditStudent(){
         Student topStudent=null;
         for(int i=0; i<students.length;i++){
-            if(students[i].getCredits()>topStudent.getCredits()){
-                topStudent=students[i];
+            if(students[i]!=null){
+                if(topStudent==null || students[i].getCredits()>topStudent.getCredits()){
+                    topStudent=students[i];
+                }
             }
         }
         return topStudent;
